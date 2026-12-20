@@ -36,6 +36,74 @@
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
             label = "TO_LAYER_0";
         };
+
+        // Layer 1 while held. Taps F13 when it turns on and F17 when it
+        // turns off, so the keymap overlay on the PC knows the layer.
+        mo_sym_ntf: mo_sym_ntf {
+            compatible = "zmk,behavior-macro";
+            display-name = "MO Sym+";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <5>;
+            bindings
+                = <&macro_press &mo 1>
+                , <&macro_tap &kp F13>
+                , <&macro_pause_for_release>
+                , <&macro_release &mo 1>
+                , <&macro_tap &kp F17>
+                ;
+        };
+
+        // Layer 2 while held. Taps F14 when it turns on and F18 when it
+        // turns off, so the keymap overlay on the PC knows the layer.
+        mo_arw_ntf: mo_arw_ntf {
+            compatible = "zmk,behavior-macro";
+            display-name = "MO Arrow+";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <5>;
+            bindings
+                = <&macro_press &mo 2>
+                , <&macro_tap &kp F14>
+                , <&macro_pause_for_release>
+                , <&macro_release &mo 2>
+                , <&macro_tap &kp F18>
+                ;
+        };
+
+        // Layer 3 while held. Taps F15 when it turns on and F19 when it
+        // turns off, so the keymap overlay on the PC knows the layer.
+        mo_num_ntf: mo_num_ntf {
+            compatible = "zmk,behavior-macro";
+            display-name = "MO Num+";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <5>;
+            bindings
+                = <&macro_press &mo 3>
+                , <&macro_tap &kp F15>
+                , <&macro_pause_for_release>
+                , <&macro_release &mo 3>
+                , <&macro_tap &kp F19>
+                ;
+        };
+
+        // Layer 4 while held. Taps F16 when it turns on and F20 when it
+        // turns off, so the keymap overlay on the PC knows the layer.
+        mo_fn_ntf: mo_fn_ntf {
+            compatible = "zmk,behavior-macro";
+            display-name = "MO Fn+";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <5>;
+            bindings
+                = <&macro_press &mo 4>
+                , <&macro_tap &kp F16>
+                , <&macro_pause_for_release>
+                , <&macro_release &mo 4>
+                , <&macro_tap &kp F20>
+                ;
+        };
     };
 
     behaviors {
@@ -46,6 +114,50 @@
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
+        };
+
+        // Like &lt 1 <key>, and tells the PC the layer (see mo_sym_ntf).
+        // Same timing as &lt: tap-preferred, 200 ms.
+        lt_sym_ntf: lt_sym_ntf {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "LT Sym+";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo_sym_ntf>, <&kp>;
+        };
+
+        // Like &lt 2 <key>, and tells the PC the layer (see mo_arw_ntf).
+        // Same timing as &lt: tap-preferred, 200 ms.
+        lt_arw_ntf: lt_arw_ntf {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "LT Arrow+";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo_arw_ntf>, <&kp>;
+        };
+
+        // Like &lt 3 <key>, and tells the PC the layer (see mo_num_ntf).
+        // Same timing as &lt: tap-preferred, 200 ms.
+        lt_num_ntf: lt_num_ntf {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "LT Num+";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo_num_ntf>, <&kp>;
+        };
+
+        // Like &lt 4 <key>, and tells the PC the layer (see mo_fn_ntf).
+        // Same timing as &lt: tap-preferred, 200 ms.
+        lt_fn_ntf: lt_fn_ntf {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "LT Fn+";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo_fn_ntf>, <&kp>;
         };
     };
 
